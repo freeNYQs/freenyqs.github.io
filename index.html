@@ -1,0 +1,515 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXT TOPPER | Class 10</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f7fc;
+    color: #18243a;
+}
+
+header {
+    background: #ffffff;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px #00000010;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #1769d2;
+}
+
+nav a {
+    text-decoration: none;
+    color: #26364e;
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+.hero {
+    background: linear-gradient(120deg, #0755b7, #3189f5);
+    color: white;
+    text-align: center;
+    padding: 85px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero button {
+    background: white;
+    color: #1769d2;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.container {
+    width: 90%;
+    max-width: 1150px;
+    margin: 45px auto;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 29px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 30px;
+}
+
+.search-box {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto 30px;
+    padding: 15px;
+    border: 1px solid #d7e0ed;
+    border-radius: 9px;
+    font-size: 16px;
+    outline-color: #1769d2;
+}
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 20px;
+}
+
+.subject {
+    background: white;
+    padding: 25px 18px;
+    border-radius: 13px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid transparent;
+    box-shadow: 0 4px 15px #00000008;
+    transition: 0.2s;
+}
+
+.subject:hover, .subject.active {
+    border-color: #1769d2;
+    transform: translateY(-4px);
+}
+
+.subject .emoji {
+    font-size: 37px;
+    margin-bottom: 12px;
+}
+
+.subject h3 {
+    margin-bottom: 8px;
+    color: #1769d2;
+}
+
+.subject p {
+    color: #718096;
+    font-size: 14px;
+}
+
+#chapters {
+    margin-top: 55px;
+    scroll-margin-top: 25px;
+}
+
+.chapter-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.chapter {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+.chapter h3 {
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.download {
+    display: inline-block;
+    background: #1769d2;
+    color: white;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-size: 13px;
+}
+
+.download:hover {
+    background: #084b9e;
+}
+
+.empty {
+    text-align: center;
+    color: #718096;
+    grid-column: 1/-1;
+    padding: 30px;
+}
+
+.about {
+    background: white;
+    padding: 40px 20px;
+    text-align: center;
+    margin-top: 55px;
+    border-radius: 12px;
+}
+
+.about p {
+    max-width: 650px;
+    margin: 15px auto;
+    color: #718096;
+    line-height: 1.7;
+}
+
+footer {
+    background: #102442;
+    color: white;
+    text-align: center;
+    padding: 28px 15px;
+    margin-top: 55px;
+}
+
+footer p {
+    margin: 7px;
+    font-size: 14px;
+}
+
+@media(max-width:600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 8px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NEXT TOPPER</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Welcome to NEXT TOPPER</h1>
+    <p>Your learning destination for CBSE Class 10.</p>
+    <button onclick="document.getElementById('subjects').scrollIntoView({behavior:'smooth'})">
+        Explore Study Materials
+    </button>
+</section>
+
+<main class="container">
+
+<section id="subjects">
+    <h2 class="section-title">Class 10 Study Materials</h2>
+    <p class="subtitle">Choose your subject and explore chapter-wise resources.</p>
+
+    <input
+        type="text"
+        class="search-box"
+        id="search"
+        placeholder="Search subjects or chapters..."
+        oninput="renderChapters()"
+    >
+
+    <div class="subjects" id="subjectCards"></div>
+</section>
+
+<section id="chapters">
+    <h2 class="section-title" id="chapterTitle">Explore Chapters</h2>
+    <p class="subtitle">Select a subject to see its chapters and resources.</p>
+    <div class="chapter-list" id="chapterList">
+        <p class="empty">Choose a subject above to get started.</p>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>About NEXT TOPPER</h2>
+    <p>
+        NEXT TOPPER is a learning platform dedicated to Class 10 students.
+        Our goal is to make studying easier through organised subject-wise
+        and chapter-wise study materials.
+    </p>
+    <p>Learn Better. Prepare Smarter. Achieve More.</p>
+</section>
+
+</main>
+
+<footer>
+    <h2>NEXT TOPPER</h2>
+    <p>Class 10 Educational Resources</p>
+    <p>© 2026 NEXT TOPPER. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// CLASS 10 SUBJECTS AND CHAPTERS
+
+const subjects = [
+{
+    name: "Science",
+    emoji: "🔬",
+    chapters: [
+        "Chemical Reactions and Equations",
+        "Acids, Bases and Salts",
+        "Metals and Non-metals",
+        "Carbon and its Compounds",
+        "Life Processes",
+        "Control and Coordination",
+        "How do Organisms Reproduce?",
+        "Heredity",
+        "Light – Reflection and Refraction",
+        "The Human Eye and the Colourful World",
+        "Electricity",
+        "Magnetic Effects of Electric Current"
+    ]
+},
+{
+    name: "Mathematics",
+    emoji: "📐",
+    chapters: [
+        "Real Numbers",
+        "Polynomials",
+        "Pair of Linear Equations in Two Variables",
+        "Quadratic Equations",
+        "Arithmetic Progressions",
+        "Triangles",
+        "Coordinate Geometry",
+        "Introduction to Trigonometry",
+        "Some Applications of Trigonometry",
+        "Circles",
+        "Areas Related to Circles",
+        "Surface Areas and Volumes",
+        "Statistics",
+        "Probability"
+    ]
+},
+{
+    name: "Social Science",
+    emoji: "🌍",
+    chapters: [
+        "The Rise of Nationalism in Europe",
+        "Nationalism in India",
+        "The Making of a Global World",
+        "The Age of Industrialisation",
+        "Print Culture and the Modern World",
+        "Resources and Development",
+        "Forest and Wildlife Resources",
+        "Water Resources",
+        "Agriculture",
+        "Minerals and Energy Resources",
+        "Manufacturing Industries",
+        "Lifelines of National Economy",
+        "Power Sharing",
+        "Federalism",
+        "Gender, Religion and Caste",
+        "Political Parties",
+        "Outcomes of Democracy",
+        "Development",
+        "Sectors of the Indian Economy",
+        "Money and Credit",
+        "Globalisation and the Indian Economy"
+    ]
+},
+{
+    name: "English",
+    emoji: "📖",
+    chapters: [
+        "A Letter to God",
+        "Nelson Mandela: Long Walk to Freedom",
+        "Two Stories about Flying",
+        "From the Diary of Anne Frank",
+        "Glimpses of India",
+        "Mijbil the Otter",
+        "Madam Rides the Bus",
+        "The Sermon at Benares",
+        "The Proposal",
+        "Dust of Snow",
+        "Fire and Ice",
+        "A Tiger in the Zoo",
+        "How to Tell Wild Animals",
+        "The Ball Poem",
+        "Amanda!",
+        "The Trees",
+        "Fog",
+        "The Tale of Custard the Dragon",
+        "For Anne Gregory"
+    ]
+},
+{
+    name: "Hindi",
+    emoji: "✍️",
+    chapters: [
+        "बड़े भाई साहब",
+        "डायरी का एक पन्ना",
+        "तताँरा-वामीरो कथा",
+        "तीसरी कसम के शिल्पकार शैलेंद्र",
+        "अब कहाँ दूसरे के दुख से दुखी होने वाले",
+        "पतझर में टूटी पत्तियाँ",
+        "कारतूस",
+        "साखी",
+        "पद",
+        "मनुष्यता",
+        "पर्वत प्रदेश में पावस",
+        "मधुर-मधुर मेरे दीपक जल"
+    ]
+}
+];
+
+let selectedSubject = "Science";
+
+const subjectCards = document.getElementById("subjectCards");
+const chapterList = document.getElementById("chapterList");
+
+function renderSubjects() {
+    subjectCards.innerHTML = "";
+
+    subjects.forEach(subject => {
+        const card = document.createElement("div");
+        card.className = "subject" +
+            (selectedSubject === subject.name ? " active" : "");
+
+        card.innerHTML = `
+            <div class="emoji">${subject.emoji}</div>
+            <h3>${subject.name}</h3>
+            <p>${subject.chapters.length} listed chapters</p>
+        `;
+
+        card.onclick = () => {
+            selectedSubject = subject.name;
+            renderSubjects();
+            renderChapters();
+            document.getElementById("chapters").scrollIntoView({
+                behavior: "smooth"
+            });
+        };
+
+        subjectCards.appendChild(card);
+    });
+}
+
+function renderChapters() {
+    const query = document.getElementById("search").value
+        .trim().toLowerCase();
+
+    const matchingSubjects = subjects.filter(subject =>
+        subject.name.toLowerCase().includes(query) ||
+        subject.chapters.some(chapter =>
+            chapter.toLowerCase().includes(query)
+        )
+    );
+
+    chapterList.innerHTML = "";
+
+    document.getElementById("chapterTitle").textContent =
+        query ? "Search Results" : selectedSubject + " Chapters";
+
+    const chaptersToShow = [];
+
+    matchingSubjects.forEach(subject => {
+        if (query) {
+            subject.chapters.forEach(chapter => {
+                if (
+                    subject.name.toLowerCase().includes(query) ||
+                    chapter.toLowerCase().includes(query)
+                ) {
+                    chaptersToShow.push({
+                        subject: subject.name,
+                        chapter: chapter
+                    });
+                }
+            });
+        } else if (subject.name === selectedSubject) {
+            subject.chapters.forEach(chapter => {
+                chaptersToShow.push({
+                    subject: subject.name,
+                    chapter: chapter
+                });
+            });
+        }
+    });
+
+    if (chaptersToShow.length === 0) {
+        chapterList.innerHTML =
+            '<p class="empty">No chapters found. Try another search.</p>';
+        return;
+    }
+
+    chaptersToShow.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "chapter";
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.chapter;
+
+        const subjectName = document.createElement("p");
+        subjectName.textContent = item.subject;
+        subjectName.style.color = "#718096";
+        subjectName.style.fontSize = "13px";
+        subjectName.style.marginBottom = "14px";
+
+        const link = document.createElement("a");
+        link.className = "download";
+        link.textContent = "PDF Coming Soon";
+        link.href = "#";
+        link.onclick = event => event.preventDefault();
+
+        card.append(heading, subjectName, link);
+        chapterList.appendChild(card);
+    });
+}
+
+renderSubjects();
+renderChapters();
+
+</script>
+
+</body>
+</html>
