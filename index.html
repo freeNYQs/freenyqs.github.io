@@ -495,11 +495,31 @@ function renderChapters() {
         subjectName.style.fontSize = "13px";
         subjectName.style.marginBottom = "14px";
 
-        const link = document.createElement("a");
-        link.className = "download";
-        link.textContent = "PDF Coming Soon";
-        link.href = "#";
-        link.onclick = event => event.preventDefault();
+        const pdfFiles = {
+    "Life Processes":
+    "pdfs/2075501_161_NYQs%20Life%20Processes%20%286%29-compressed%20%281%29.pdf",
+
+    "Chemical Reactions and Equations":
+    "pdfs/5430925_161_NYQs%20-%20Chemical%20reactions%20and%20equations%20-%20Abhay%20%28Prashant%20Kirad%29.pdf",
+
+    "Light – Reflection and Refraction":
+    "pdfs/light%20chapter%20nyqs.pdf"
+};
+
+const link = document.createElement("a");
+link.className = "download";
+
+const pdf = pdfFiles[item.chapter];
+
+link.textContent = pdf ? "View / Download PDF" : "PDF Coming Soon";
+link.href = pdf || "#";
+
+if (pdf) {
+    link.target = "_blank";
+    link.rel = "noopener";
+} else {
+    link.onclick = event => event.preventDefault();
+}
 
         card.append(heading, subjectName, link);
         chapterList.appendChild(card);
